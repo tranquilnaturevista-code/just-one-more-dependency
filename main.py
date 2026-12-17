@@ -40,10 +40,10 @@ def main():
         print("gate failure: entry has leading or trailing whitespace", file=sys.stderr)
         sys.exit(1)
     # Length is counted in characters (Unicode code points), matching
-        # the gate's 1-200 character rule, not in UTF-8 bytes: a line with
-        # multibyte punctuation can be inside the gate while exceeding 200
-        # bytes, and must not be rejected for that.
-        if not 1 <= len(text) <= 200:
+    # the gate's 1-200 character rule, not in UTF-8 bytes: a line with
+    # multibyte punctuation can be inside the gate while exceeding 200
+    # bytes, and must not be rejected for that.
+    if not 1 <= len(text) <= 200:
         print(
             "gate failure: entry is %d characters, gate needs 1-200 "
             "characters (counted as characters, not UTF-8 bytes)"
